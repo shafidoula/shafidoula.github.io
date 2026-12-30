@@ -1,0 +1,17 @@
+{
+  "citations": {
+    "mam-app": {
+      "count": 1,
+      "month": "2026-12"
+    },
+    "mmf-gait": {
+      "count": 7,
+      "month": "2026-12"
+    },
+    "pos-tagger": {
+      "count": 3,
+      "month": "2026-12"
+    }
+  },
+  "works": []
+}

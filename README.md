@@ -35,6 +35,14 @@ New publications generate both detail pages, citation metadata and sitemap entri
 
 The build uses the Python standard library. A small static generator provides shared records and repeatable HTML across both languages. Prebuilt pages also work with the existing root-based GitHub Pages configuration. Browser tooling is development-only. Pillow is optional for rebuilding image derivatives. Headings use a self-hosted STIX Two Text Latin subset from Fontsource Variable 5.3.1 with system Japanese serif fallbacks. The distribution license is in [assets/fonts/STIX-OFL.txt](assets/fonts/STIX-OFL.txt). The visual system has one light palette and print styles.
 
+## Automatic publication updates
+
+[Refresh publications](https://github.com/shafidoula/shafidoula.github.io/actions/workflows/publications.yml) runs daily at 07:17 Japan time and can also run manually on `main`. It saves changes to `src/data/publication_updates.json`, rebuilds the two publication catalogues and requests a Pages build after pushing a change. Local previews use the saved data. To refresh locally, run `python3 scripts/sync_publications.py` followed by `python3 scripts/build.py`.
+
+- Google Scholar supplies citation counts and new titles from the first page of the public profile, sorted by publication date. Duplicate rows use the highest count. Each citation link identifies the month the count was observed. New Scholar titles require matching authorship and title from Crossref or arXiv.
+- Crossref also supplies journal and conference records associated with the profile's ORCID. DataCite supplies matching ResearchGate text records under DOI prefix `10.13140`. The job never crawls ResearchGate. Uploads without a ResearchGate DOI need another source or a manual entry.
+- The sync preserves existing entries on source failures. Check workflow warnings for blocked sources. Automatic entries link to the DOI and remain outside the CV and research case studies. To promote one to a full case study, add it to `papers.json` and rerun the sync before building. The edited entry takes precedence by DOI or normalized title. For a subsequent withdrawal, add the lowercase DOI to `EXCLUDED` and rerun the sync. Review the edited catalogue separately.
+
 ## Legacy CV addresses
 
 The portfolio navigation and sitemap omit CV and résumé options. Existing HTML and PDF addresses continue to serve earlier bookmarks. The HTML editions carry a noindex directive.

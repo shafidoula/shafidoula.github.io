@@ -119,6 +119,8 @@ def local_checks():
 
 
 def external_status(url):
+    if urlsplit(url).hostname in {"researchgate.net", "www.researchgate.net"} or url.startswith("https://doi.org/10.13140/"):
+        return ("manual review", "skipped", url)
     args = [
         "curl",
         "--silent",
