@@ -77,7 +77,7 @@ async function checkLanding(page, name) {
   const headline = japanese ? 'AI研究者｜デジタルフォレンジックとAIの教育者' : 'AI Researcher | Digital Forensics & AI Educator';
   const role = japanese ? 'シニアAI研究開発エンジニア' : 'Senior AI R&D Engineer';
   assert.equal(await page.locator('.identity').innerText(), headline);
-  assert.equal(await page.locator('.affiliation').innerText(), role + ' · Deloitte Tohmatsu LLC');
+  assert.equal(await page.locator('.affiliation').textContent(), role + ' · Deloitte Tohmatsu LLC');
   assert.match(await page.locator('#about').innerText(), japanese ? /^Shafiは.+デジタル証拠/ : /^Shafi .+teaching interests/);
   const profile = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
   assert.equal(profile.headline, headline);
@@ -102,6 +102,7 @@ async function checkLanding(page, name) {
     return context.getImageData(0, 0, 1, 1).data[3];
   });
   assert.equal(cornerAlpha, 0, 'The portrait should be transparent over the oval background.');
+  assert.equal(await page.locator('#contact .profile-email').innerText(), 'mdshafiud.doula@alumni.ait.asia');
   assert.deepEqual(await page.locator('#contact a').evaluateAll(els => els.map(el => el.href)), [
     'mailto:mdshafiud.doula@alumni.ait.asia',
     'https://github.com/shaficse',

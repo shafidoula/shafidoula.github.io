@@ -55,12 +55,38 @@ nav a[aria-current] {color:var(--accent);text-decoration:underline;text-decorati
 .lang-link,.menu-toggle {gap:6px}
 .lang-link svg {width:16px;height:16px}
 .menu-toggle {background:transparent;border:0}
-.hero-layout {display:grid;grid-template-columns:minmax(0,1fr) clamp(170px,24vw,272px);grid-template-areas:"heading portrait" "bio portrait";gap:22px clamp(32px,7vw,100px);padding-block:clamp(64px,14vh,140px);align-content:center}
+/* The header, profile and contact strip form one card on the landing pages. */
+html:has(> .home) {
+  display:flex;
+  min-height:100vh;
+  min-height:100svh;
+  padding:clamp(16px,4vw,60px);
+  background:linear-gradient(135deg,#f7f6f3,#ebe9e5);
+}
+.home {
+  --inset:clamp(28px,4.6vw,58px);
+  width:min(100%,960px);
+  min-width:0;
+  margin:auto;
+  border-radius:10px;
+  box-shadow:0 22px 54px -18px rgba(50,39,31,.21),0 2px 5px rgba(50,39,31,.08);
+}
+.home .wrap {width:auto;margin-inline:var(--inset)}
+.home .masthead {border-radius:10px 10px 0 0;border-bottom:0}
+.home .mast {border-bottom:1px solid var(--line);min-height:92px}
+.home .brand {width:116px}
+.hero-layout {
+  display:grid;
+  grid-template-columns:clamp(150px,20vw,196px) minmax(0,1fr);
+  grid-template-areas:"portrait heading" "contact contact";
+  gap:clamp(32px,4vw,52px) clamp(36px,5vw,64px);
+  padding-top:clamp(32px,4vw,52px);
+  align-items:center;
+}
 .profile-photo {
   grid-area:portrait;
-  place-self:start center;
+  justify-self:center;
   width:100%;
-  max-width:240px;
   border-radius:50%;
   overflow:hidden;
   background:var(--paper);
@@ -74,11 +100,36 @@ nav a[aria-current] {color:var(--accent);text-decoration:underline;text-decorati
   transform:scale(1.14);
   transform-origin:50% 22%;
 }
-.profile-heading {grid-area:heading;align-self:end}
-.hero h1 {font-size:clamp(3rem,5.9vw,5.15rem);font-weight:450;line-height:1.04;letter-spacing:-.042em}
-.identity {font:500 clamp(1.35rem,2.25vw,1.85rem)/1.25 var(--serif);color:var(--accent);margin:.45rem 0 .85rem;text-wrap:pretty}
+.profile-heading {grid-area:heading}
+.hero h1 {font-size:clamp(2.75rem,5.2vw,3.65rem);line-height:1.05;letter-spacing:-.04em}
+.identity {font:500 clamp(1.16rem,2.1vw,1.43rem)/1.35 var(--serif);color:var(--accent);margin:.4rem 0 1.35rem;text-wrap:pretty}
 .identity:lang(ja) {word-break:auto-phrase;letter-spacing:-.025em}
-.affiliation,.location {font-size:.96rem;line-height:1.55;color:var(--muted)}
+.affiliation,.location {display:flex;align-items:center;gap:9px;font-size:.96rem;line-height:1.5}
+.location {margin-top:6px;color:var(--muted)}
+.profile-heading svg {width:17px;height:17px;flex:none;color:var(--accent)}
+.hero-intro {font-size:1rem;line-height:1.6;color:var(--muted);max-width:59ch;margin-top:1.25rem;text-wrap:pretty}
+.profile-links {
+  grid-area:contact;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px clamp(20px,2.5vw,34px);
+  padding-block:20px;
+  border-top:1px solid var(--line);
+}
+.profile-links a {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:44px;
+  font-size:.9rem;
+  font-weight:500;
+  color:var(--heading);
+  text-decoration:none;
+}
+.profile-links svg {width:19px;height:19px;flex:none;color:var(--accent)}
+.profile-links a:hover {color:var(--accent);text-decoration:underline}
+.profile-links .profile-email {margin-right:auto}
 .record-logo {display:block;width:48px;height:40px;object-fit:contain;flex:none}
 .entry-header {display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;min-width:0}
 .entry-mark {width:48px;height:44px;display:grid;place-items:center}
@@ -97,12 +148,6 @@ nav a[aria-current] {color:var(--accent);text-decoration:underline;text-decorati
 .collaboration-marks ul {list-style:none;padding:0;margin-top:10px}
 .collaboration-marks li {display:grid;grid-template-columns:58px 1fr;align-items:center;gap:12px;padding-block:5px}
 .collaboration-marks .record-logo {width:58px;height:36px}
-.location {display:flex;align-items:center;gap:5px;margin-top:2px}
-.location svg {width:15px;height:15px}
-.profile-body {grid-area:bio;max-width:62ch}
-.hero-intro {font-size:1.13rem;line-height:1.65;max-width:54ch}
-.profile-links {display:flex;align-items:center;flex-wrap:wrap;gap:6px 20px;margin-top:22px;padding-top:15px;border-top:1px solid var(--line)}
-.profile-links a {display:inline-flex;align-items:center;gap:6px;font-size:.93rem;font-weight:550}
 .meta,.tech,.crumb {color:var(--muted);font-size:.87rem}
 .kicker {font-size:.9rem;font-weight:600;color:var(--accent)}
 .btn {justify-content:center;gap:9px;padding:11px 18px;min-height:45px;border:1px solid var(--accent);border-radius:4px;color:white;background:var(--accent);font-size:.92rem;font-weight:600;text-decoration:none}
@@ -265,7 +310,44 @@ details summary {cursor:pointer;color:var(--accent);font-weight:600;padding:9px 
   .project-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(min-width:981px){.menu-toggle{display:none}}
+@media(min-width:721px) and (max-width:980px) {
+  .home .mast {flex-wrap:nowrap;min-height:78px}
+  .home .mast-tools {margin-left:0}
+  .home nav {order:0;width:auto;margin-left:auto;border:0}
+  .home .brand {width:100px}
+  .home .profile-links {justify-content:space-between;column-gap:10px}
+  .home .profile-links a {font-size:.85rem;gap:6px}
+  .profile-links .profile-email {margin-right:0}
+}
+@media(max-width:800px) {
+  .profile-links {justify-content:center;gap:8px 24px;padding-block:12px 18px}
+  .profile-links .profile-email {width:100%;justify-content:center;margin-right:0}
+}
 @media(max-width:720px) {
+  .home {--inset:clamp(16px,5vw,30px);max-width:500px}
+  .home .mast {gap:8px;padding:9px 0 0}
+  .home .brand {width:96px}
+  .home nav {column-gap:6px;justify-content:space-between}
+  .home nav a {font-size:clamp(.75rem,3.35vw,.9rem);padding-block:11px}
+  .hero-layout {
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"portrait" "heading" "contact";
+    gap:20px;
+    padding-top:24px;
+    text-align:center;
+  }
+  .profile-photo {width:clamp(82px,25vw,112px)}
+  .hero h1 {font-size:clamp(1.95rem,8.9vw,2.85rem)}
+  .identity {font-size:clamp(.95rem,3.92vw,1.22rem);margin:.35rem 0 1rem;letter-spacing:-.018em}
+  .identity:lang(ja) {letter-spacing:-.05em}
+  .affiliation,.location {justify-content:center;font-size:.875rem;gap:6px}
+  .affiliation {font-size:clamp(.81rem,3.55vw,.92rem)}
+  .affiliation svg {display:none}
+  .affiliation [lang] {display:inline-block}
+  .hero-intro {font-size:.92rem;margin:1rem auto 0;text-wrap:balance}
+  .profile-links {justify-content:space-between;gap:6px}
+  .profile-links a:not(.profile-email) {flex-direction:column;font-size:clamp(.76rem,3.38vw,.85rem);gap:4px}
+  .profile-links .profile-email {font-size:.88rem}
   .lead-study,.study-grid,.case-index,.engineering-case {grid-template-columns:1fr}
   .engineering-case {grid-template-areas:"method" "evidence" "discussion" "back"}
   .study-grid .study-art {height:185px}
@@ -293,37 +375,24 @@ details summary {cursor:pointer;color:var(--accent);font-weight:600;padding:9px 
   .project-item .disclosure-row::after,.timeline .disclosure-row::after {grid-column:2;grid-row:1 / 3}
   .timeline {margin-left:14px;padding-left:19px}
   .timeline li::before {left:-25px}
-  .hero-layout {
-    grid-template-columns:minmax(0,1fr) clamp(74px,23vw,132px);
-    grid-template-areas:"heading portrait" "identity identity" "role role" "location location" "bio bio";
-    gap:0 14px;
-    padding-block:clamp(38px,7vh,64px);
-  }
-  .profile-heading {display:contents}
-  .hero h1 {grid-area:heading;align-self:center;font-size:clamp(2.15rem,7.6vw,3.1rem);letter-spacing:-.035em}
-  .identity {grid-area:identity;font-size:clamp(1rem,4.25vw,1.22rem);margin:1rem 0 .6rem}
-  .identity:lang(ja) {font-size:clamp(1rem,4.1vw,1.22rem)}
-  .affiliation {grid-area:role;margin-top:0;text-wrap:pretty}
-  .location {grid-area:location}
-  .affiliation,.location {font-size:.875rem}
-  .profile-body {margin-top:20px}
-  .hero-intro {font-size:1rem}
-  .profile-links {gap:6px 12px}
-  .profile-links a {font-size:.9rem}
 }
 @media(max-width:470px) {
  .mast {gap:8px}
  .mast-tools {border:none;padding:0}
  .mast nav {gap:0 16px}
- .home nav {column-gap:8px;justify-content:space-between}
- .home nav a {font-size:.84rem}
  .paper-row:has(.paper-thumb) {display:block}
  .paper-thumb {float:right;width:84px;margin:0 0 8px 9px}
  .paper-thumb img {height:52px}
  [data-filters] label {flex:1 1 100%}
 }
+@media(max-width:410px) {
+  .affiliation:lang(ja) .role-divider {display:none}
+  .affiliation:lang(ja) [lang] {display:block}
+}
 @media(max-width:370px) {
  .home nav {column-gap:4px}
+ .role-divider {display:none}
+ .affiliation [lang] {display:block}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 @media print {

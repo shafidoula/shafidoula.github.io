@@ -9,17 +9,20 @@ from render import Edition, TYPES, icon, link, template
 class Portfolio(Edition):
     def home(self):
         p = self.profile
-        social = "".join(link(url, name) for name, url in p["links"].items())
+        social = "".join(
+            link(url, icon(name) + escape(name)) for name, url in p["links"].items()
+        )
         hero = template(
             "hero.html",
             identity=self.v(p["identity"]),
             intro=self.v(p["intro"]),
             name=escape(p["name"]),
-            email=link("mailto:" + p["email"], self.l("email")),
+            email=link("mailto:" + p["email"], icon("mail") + escape(p["email"]), "profile-email"),
             profiles=social,
-            photo=self.img("portrait", escape(p["name"]), sizes="(max-width: 600px) 132px, (max-width: 900px) 24vw, 272px", priority=True),
+            photo=self.img("portrait", escape(p["name"]), sizes="(max-width: 720px) 112px, 196px", priority=True),
             portrait_url=escape(self.images["portrait"]["fallback"]),
             location=icon("pin") + self.v(p["location"]),
+            work=icon("work"),
             role=self.v(self.current_role["title"]),
             employer=escape(self.current_role["org"]),
         )
