@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 · Digital business card
+
+- Combined the bilingual homepage navigation, portrait and profile into one responsive card with a visible email address and labeled contact links.
+
 ## 2026-12-28 · Portfolio address
 
 - Moved the English and Japanese editions to [shafidoula.github.io](https://shafidoula.github.io/) and updated canonical links, search metadata and the sitemap.

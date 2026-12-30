@@ -41,11 +41,30 @@ PATHS = {
     "globe": '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
     "code": '<path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/>',
     "mail": '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',
+    "work": '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0M12 13v3"/>',
+    "GitHub": (
+        '<path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05'
+        'c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67'
+        ' 1.1.08 1.69 1.13 1.69 1.13.98 1.69 2.58 1.2 3.21.92.1-.71.38-1.2.7-1.47'
+        '-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91'
+        ' 0 0 .92-.3 3.03 1.12a10.5 10.5 0 0 1 5.5 0c2.1-1.42 3.03-1.12 3.03-1.12'
+        '.6 1.51.22 2.63.11 2.91.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43'
+        '.4.34.75 1 .75 2.03v3.03c0 .3.2.64.76.53A11 11 0 0 0 12 1Z"/>'
+    ),
+    "LinkedIn": (
+        '<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4 2h16q2 0 2 2v16q0 2-2 2H4q-2 0-2-2V4q0-2 2-2Z'
+        'M5 9h3v10H5Zm1.5-4.7a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5ZM10 9h2.9v1.4'
+        'C14 8.1 19 7.6 19 13v6h-3v-5.3c0-3-3-3-3 0V19h-3Z"/>'
+    ),
+    "ORCID": '<circle cx="12" cy="12" r="11" fill="currentColor" stroke="none"/><path stroke="white" d="M7 10v7m4-10h2a5 5 0 0 1 0 10h-2Z"/><circle cx="7" cy="7" r="1.1" fill="white" stroke="none"/>',
+    "Google Scholar": '<path d="m1 9 11-5 11 5-11 5ZM5 11v6q7 5 14 0v-6M22 10v6"/>',
     "menu": '<path d="M3 6h18M3 12h18M3 18h18"/>',
 }
 
 
 def icon(key):
+    if key not in PATHS:
+        return ""
     return f'<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{PATHS[key]}</svg>'
 
 
