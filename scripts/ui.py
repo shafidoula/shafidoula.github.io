@@ -21,6 +21,8 @@ LABELS = {
     "savedoutput": ("Notebook output", "ノートブックの出力"),
     "experiment": ("Results table", "実験結果の表"),
     "firstauthor": ("First author", "筆頭著者"),
+    "citedby": ("Cited by {count}", "被引用数 {count} 件"),
+    "researchgate": ("ResearchGate manuscripts", "ResearchGate 掲載原稿"),
     "authorposition": ("Author {position} of {count}", "第{position}著者（全{count}名）"),
     "research_area": ("Research interests", "研究テーマ"),
     "vision": ("Research vision", "研究の方向性"),

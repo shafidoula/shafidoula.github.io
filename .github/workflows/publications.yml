@@ -1,0 +1,45 @@
+name: Refresh publications
+on:
+  schedule:
+    - cron: '17 22 * * *'  # 07:17 in Tokyo
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: refresh-publications
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check published records
+        run: python3 scripts/sync_publications.py
+      - name: Build and verify both catalogues
+        run: |
+          python3 scripts/build.py
+          python3 -m unittest discover -s tests
+          python3 tests/check_site.py
+      - name: Publish catalogue changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add src/data/publication_updates.json publications.html publications-ja.html
+          git diff --cached --check
+          if git diff --cached --quiet; then
+            echo "The publication catalogue is current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh publications and Scholar citation counts"
+          git push origin HEAD:main
+          # A push with GITHUB_TOKEN alone does not trigger branch-based Pages.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

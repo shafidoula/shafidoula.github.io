@@ -215,8 +215,10 @@ async function checkCatalog(page, name) {
     assert(count > 0 && count < all, name + ' search');
     await query.fill('');
   } else {
-    const firstAuthor = page.locator('.first-author');
+    const firstAuthor = page.locator('.paper-row:has(a[href^="paper-"]) .first-author');
     assert.equal(await firstAuthor.count(), 3);
+    assert.equal(await page.locator('.page-top a[href*="researchgate.net/profile/"]').count(), 1);
+    assert.equal(await page.locator('.page-top a[href*="scholar.google.com/citations"]').count(), 1);
     assert.equal(await page.locator('.paper-row .authors').count(), 0);
     const debris = page.locator('.paper-row').filter({ has: page.locator('a[href^="paper-floating-debris"]') });
     assert(await debris.locator('.first-author').isVisible());

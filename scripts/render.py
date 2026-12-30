@@ -234,7 +234,7 @@ class Edition:
         )
 
     def paper_row(self, p, thumb=False, compact=False):
-        target = self.url("paper-" + p["id"])
+        target = self.url("paper-" + p["id"]) if "id" in p else "https://doi.org/" + p["doi"]
         title = link(target, '<span lang="en">' + escape(p["title"]) + "</span>")
         meta = f'{self.l(p["type"])} <span aria-hidden="true">/</span> {p["year"]}'
         byline = f'<p class="authors">{self.authors(p)}</p>'
@@ -248,6 +248,12 @@ class Edition:
                     cls = "first-author" if position == 1 else "author-position"
                     meta += f' · <span class="{cls}">{label}</span>'
                     break
+            citation = self.data["publication_updates"]["citations"].get(p.get("id") or p["doi"])
+            if citation and citation["count"]:
+                label = self.l("citedby").format(count=int(citation["count"]))
+                source = "Google Scholar · " + self.day(citation["month"])
+                attrs = f'title="{source}" aria-label="{label} · {source}"'
+                meta += ' · ' + link(self.profile["links"]["Google Scholar"], label, "citations", attrs)
             if "takeaway" in p:
                 takeaway = f'<p class="paper-takeaway">{self.v(p["takeaway"])}</p>'
         fig = (

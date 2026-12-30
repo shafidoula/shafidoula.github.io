@@ -118,9 +118,13 @@ class Portfolio(Edition):
 
     def publications(self):
         allpapers = list(self.papers.values())
+        updates = self.data["publication_updates"]
+        for work in updates["works"]:
+            allpapers.append(dict(work, domain={"en": "Unclassified", "ja": "未分類"}))
+        allpapers.sort(key=lambda p: p["year"], reverse=True)
         years = sorted({p["year"] for p in allpapers}, reverse=True)
         domains = sorted({p["domain"][self.lang] for p in allpapers})
-        types = [kind for kind in TYPES if any(p["type"] == kind for p in allpapers)]
+        types = [kind for kind in (*TYPES, "researchgate") if any(p["type"] == kind for p in allpapers)]
         controls = self.filters(
             {
                 "type": [(k, self.l(k)) for k in types],
@@ -132,8 +136,13 @@ class Portfolio(Edition):
         for kind in types:
             rows = "".join(self.paper_row(p, compact=True) for p in allpapers if p["type"] == kind)
             groups.append(f'<section data-group id="{kind}"><h2>{self.l(kind)}</h2>{rows}</section>')
+        profiles = [
+            link(self.profile["links"]["Google Scholar"], "Google Scholar", "text-link"),
+            link(self.profile["researchGate"], "ResearchGate", "text-link"),
+            link(self.profile["links"]["ORCID"], "ORCID", "text-link"),
+        ]
         body = (
-            self.top(self.l("publications"), self.l("pubdesc"))
+            self.top(self.l("publications"), ' <span aria-hidden="true">·</span> '.join(profiles))
             + '<div class="wrap catalogue">'
             + controls
             + "".join(groups)
