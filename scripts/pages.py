@@ -19,7 +19,7 @@ class Portfolio(Edition):
             name=escape(p["name"]),
             email=link("mailto:" + p["email"], icon("mail") + escape(p["email"]), "profile-email"),
             profiles=social,
-            photo=self.img("portrait", escape(p["name"]), sizes="(max-width: 720px) 112px, 196px", priority=True),
+            photo=self.img("portrait", escape(p["name"]), sizes="(max-width: 720px) 148px, min(21vw, 264px)", priority=True),
             portrait_url=escape(self.images["portrait"]["fallback"]),
             location=icon("pin") + self.v(p["location"]),
             work=icon("work"),

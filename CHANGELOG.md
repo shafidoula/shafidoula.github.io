@@ -2,7 +2,7 @@
 
 ## 2026-12-30 · Digital business card
 
-- Combined the bilingual homepage navigation, portrait and profile into one responsive card with a visible email address and labeled contact links.
+- Expanded the bilingual business card to fill the page, with the profile centered between the navigation and contact links.
 
 ## 2026-12-28 · Portfolio address
 

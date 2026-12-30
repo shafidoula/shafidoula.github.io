@@ -30,6 +30,9 @@ async function checkLayout(page, name, width) {
   });
   assert.equal(layout.overflow, false, name + ' overflows at ' + width + 'px: ' + layout.elements.join(', '));
   if (name === 'index.html' || name === 'jp.html') {
+    const strip = await page.locator('#contact').boundingBox();
+    assert.equal(strip.width, width, name + ' contact strip spans the viewport');
+    assert(strip.y + strip.height >= page.viewportSize().height - 1, name + ' fills the viewport');
     const crop = await page.locator('.profile-photo').evaluate(link => {
       const box = link.getBoundingClientRect();
       const style = getComputedStyle(link);
