@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 · Lifted hydrogen flames
+
+- Added the BSME ICTE 2026 paper to both publication catalogues with a bilingual study summary, BibTeX and links to the author copy and conference program.
+
 ## 2026-12-30 · Digital business card
 
 - Expanded the bilingual business card to fill the page, with the profile centered between the navigation and contact links.

@@ -310,6 +310,8 @@ class Portfolio(Edition):
             "publications",
         )
         links = [link(paper["url"], self.l("paper"), "btn")]
+        if "program" in paper:
+            links.append(link(paper["program"], self.l("conference_program"), "text-link"))
         if "doi" in paper:
             links.append(link("https://doi.org/" + paper["doi"], "DOI " + escape(paper["doi"]), "text-link"))
         if "repository" in paper:

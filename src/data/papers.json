@@ -1,5 +1,50 @@
 [
   {
+    "id": "lifted-hydrogen-flames",
+    "title": "Deep Learning Study for Lifted Hydrogen Flame Analysis: Conditional Variational Autoencoder-Based Synthetic Image Generation and Image-to-Parameter Prediction with Multimodal Metadata Fusion",
+    "authors": [
+      "A.K.M. Nazrul Islam",
+      "Takashi Sakurai",
+      "Md Shafi Ud Doula"
+    ],
+    "year": 2026,
+    "date": "2026-12",
+    "type": "conference",
+    "venue": "10th BSME International Conference on Thermo-Fluid Engineering",
+    "domain": {
+      "en": "Combustion imaging",
+      "ja": "燃焼画像解析"
+    },
+    "url": "https://www.researchgate.net/publication/419840324_Deep_Learning_Study_for_Lifted_Hydrogen_Flame_Analysis_Conditional_Variational_Autoencoder-Based_Synthetic_Image_Generation_and_Image-to-Parameter_Prediction_with_Multimodal_Metadata_Fusion",
+    "program": "https://www.bsmeicte.org/assets/Program-Schedule-BSME-ICTE-2026-v.03.pdf#page=20",
+    "takeaway": {
+      "en": "Similar flame shapes can arise under different operating conditions. How much can a single image reveal?",
+      "ja": "運転条件が異なっても、火炎の形状は似ることがある。1枚の画像からどこまで条件を推定できるか。"
+    },
+    "summary": {
+      "en": "The study asks two questions about lifted hydrogen flames. What would the flame look like under given operating conditions? Which of those conditions can a camera image reveal?",
+      "ja": "水素の浮き上がり火炎を対象に、与えられた運転条件で火炎がどのように見えるか、また撮影した画像からどの条件を推定できるかを調べた。"
+    },
+    "sections": {
+      "approach": {
+        "en": "A conditional variational autoencoder generates flame images from nine measured variables, including flow rates, temperature and pressure. A separate regression model estimates those variables from a photograph.",
+        "ja": "流量、温度、圧力など9つの計測値を条件として、条件付き変分オートエンコーダで火炎画像を生成した。逆方向の推定には、写真から各変数の値を求める回帰モデルを別途学習させた。"
+      },
+      "results": {
+        "en": "The authors compared image encoders under the same training conditions. Among the models tested, MobileNetV3-Small pretrained on ImageNet gave the best validation results for estimating operating conditions.",
+        "ja": "同じ学習条件で複数の画像エンコーダを比較した。運転条件の推定では、ImageNetで事前学習したMobileNetV3-Smallが検証データで最も高い性能を示した。"
+      },
+      "limitations": {
+        "en": "Different operating conditions can produce similar images. Testing on calibrated measurements from separate experimental sessions would help establish which estimates remain reliable across runs.",
+        "ja": "運転条件が異なっても火炎の見え方が似るため、画像だけでは条件を一意に特定できない場合がある。実験を繰り返しても安定して推定できる変数を見極めるには、別の実験で得た校正済みの計測値との照合が必要となる。"
+      }
+    },
+    "citation": {
+      "address": "Dhaka, Bangladesh",
+      "note": "Paper 103, Technical Session 26, 20 December 2026"
+    }
+  },
+  {
     "id": "coatnet-deepmoe",
     "title": "CoAtNet-DeepMoE: A Convolution-Attention Hybrid with DeepSeek Mixture-of-Experts for Parameter-Efficient Tomato Disease Classification",
     "authors": [
